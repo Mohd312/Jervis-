@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "JARVIS user preferences and profile metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "preferredModel": { "type": "string" },
+        "voiceName": { "type": "string" },
+        "darkTheme": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "preferredModel", "voiceName", "darkTheme", "createdAt", "updatedAt"]
+    },
+    "ConversationThread": {
+      "title": "ConversationThread",
+      "description": "JARVIS chat conversation metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "lastMessagePreview", "modelUsed", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message within a JARVIS conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "citations": { "type": "array" },
+        "actionLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "conversationId", "role", "content", "modelUsed", "citations", "createdAt"]
+    },
+    "MemoryEntry": {
+      "title": "MemoryEntry",
+      "description": "User-controlled persistent memory fact for JARVIS context.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fact": { "type": "string" },
+        "category": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fact", "category", "pinned", "createdAt", "updatedAt"]
+    },
+    "ProductivityItem": {
+      "title": "ProductivityItem",
+      "description": "Tasks, reminders, notes, calendar items, and email drafts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["task", "note", "reminder", "event", "email_draft"] },
+        "title": { "type": "string" },
+        "details": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dueLabel": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "title", "details", "completed", "dueLabel", "priority", "createdAt", "updatedAt"]
+    },
+    "AutomationWorkflow": {
+      "title": "AutomationWorkflow",
+      "description": "Natural-language automation workflow approved by user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "triggerDescription": { "type": "string" },
+        "actionSummary": { "type": "string" },
+        "naturalLanguageRule": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_approval", "active", "paused"] },
+        "runCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "triggerDescription", "actionSummary", "naturalLanguageRule", "status", "runCount", "createdAt", "updatedAt"]
+    },
+    "CustomSkill": {
+      "title": "CustomSkill",
+      "description": "Activated or custom user skill module in Skill Library.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "systemPromptAddon": { "type": "string" },
+        "active": { "type": "boolean" },
+        "builtin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "description", "systemPromptAddon", "active", "builtin", "createdAt", "updatedAt"]
+    },
+    "CodingProject": {
+      "title": "CodingProject",
+      "description": "Generated code, website, or Android app blueprint in Coding Studio.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["web", "android", "python", "kotlin", "script"] },
+        "summary": { "type": "string" },
+        "filesSummary": { "type": "string" },
+        "primaryCode": { "type": "string" },
+        "language": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "targetType", "summary", "filesSummary", "primaryCode", "language", "createdAt", "updatedAt"]
+    },
+    "ResearchReport": {
+      "title": "ResearchReport",
+      "description": "Saved web research report or Universal Problem Solver plan.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reportType": { "type": "string", "enum": ["research", "problem_solver"] },
+        "title": { "type": "string" },
+        "query": { "type": "string" },
+        "summary": { "type": "string" },
+        "sources": { "type": "array" },
+        "steps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reportType", "title", "query", "summary", "sources", "steps", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Transparent activity audit entry for Security and Trust.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "actionType": { "type": "string" },
+        "description": { "type": "string" },
+        "confirmationRequired": { "type": "boolean" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actionType", "description", "confirmationRequired", "approved", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and assistant settings."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationThread" },
+      "description": "User's chat conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a user's conversation thread."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryEntry" },
+      "description": "User-controlled persistent memory facts."
+    },
+    "/users/{userId}/productivity/{itemId}": {
+      "schema": { "$ref": "#/entities/ProductivityItem" },
+      "description": "User tasks, reminders, notes, calendar events, and email drafts."
+    },
+    "/users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/AutomationWorkflow" },
+      "description": "Natural-language automation workflows."
+    },
+    "/users/{userId}/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/CustomSkill" },
+      "description": "Activated and custom user skill modules."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CodingProject" },
+      "description": "Saved Coding Studio projects."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ResearchReport" },
+      "description": "Saved research reports and problem solver plans."
+    },
+    "/users/{userId}/activity/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Transparent activity audit logs."
+    }
+  }
+}

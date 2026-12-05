@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS",
+  "description": "Universal AI Personal Assistant featuring voice conversation, multi-model AI chat, web research with sources, coding studio, creative image studio, problem solver, skills library, automations, productivity tools, and connected Android app launching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
